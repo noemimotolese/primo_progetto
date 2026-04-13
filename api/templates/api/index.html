@@ -1,0 +1,11 @@
+{%extends "base.html"%}
+
+{%block title%} {{block.super}} | Index {%endblock title%}
+
+{%block content%}
+    <ol>
+        <li><a href="{% url 'api:todos'%}">Lista delle cose da fare</a></li>
+        <li><a href="{% url 'api:spotify'%}">Spotify</a></li>
+        <li><a href="/">Index root</a></li>
+    </ol>
+{%endblock content%}

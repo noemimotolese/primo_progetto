@@ -126,6 +126,21 @@
                     </div>
                 </li>
 
+                <li class="nav-item dropdown">
+                    <!-- Dropdown api-->
+                    <a class="nav-link dropdown-toggle" href="#" id="apiAppDropdownMenuLink" role="button"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Api
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="apiDropdownMenuLink">
+                        <a class="dropdown-item" href="{% url 'api:index'%}">Index</a>
+                        <a class="dropdown-item" href="{% url 'api:todos'%}">Lista Todo</a>
+                        <a class="dropdown-item" href="{% url 'api:spotify'%}">Spotify</a>
+                        <a class="dropdown-item" href="/">Index root</a>
+                        
+                    </div>
+                </li>
+
                 <li>
                     {% if request.user.is_authenticated %}
                         <li class="nav-item dropdown">

@@ -1,27 +1,34 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Lista TODO</title>
-</head>
-<body>
-    <h1>Lista delle attività (TODO)</h1>
+{%extends "base.html"%}
 
-    {% if errore %}
-        <p style="color: red;">{{ errore }}</p>
-    {% endif %}
+{%block title%} {{block.super}} | Lista Todo {%endblock title%}
 
-    {% if todos %}
-        <ul>
-            {% for elemento in todos %}
-                <li>
-                    <strong>ID:</strong> {{ elemento.id }} <br>
-                    <strong>Titolo:</strong> {{ elemento.title }} <br>
-                    <strong>Completatp:</stong> {{ elemento.completed }}<br><br>
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>Nessun dato disponibile.</p>
-    {% endif %}
-</body>
-</html>
+{%block content%}
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Lista TODO</title>
+    </head>
+    <body>
+        <h1>Lista delle attività (TODO)</h1>
+
+        {% if errore %}
+            <p style="color: red;">{{ errore }}</p>
+        {% endif %}
+
+        {% if todos %}
+            <ul>
+                {% for elemento in todos %}
+                    <li>
+                        <strong>ID:</strong> {{ elemento.id }} <br>
+                        <strong>Titolo:</strong> {{ elemento.title }} <br>
+                        <strong>Completatp:</stong> {{ elemento.completed }}<br><br>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nessun dato disponibile.</p>
+        {% endif %}
+    </body>
+    </html>
+{%endblock content%}
